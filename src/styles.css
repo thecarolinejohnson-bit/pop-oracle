@@ -1,0 +1,376 @@
+:root {
+  --pink-bg: #ee4d9b;
+  --pink-deep: #c2266e;
+  --plum: #7a1b4e;
+  --booth: #f6b8d9;
+  --booth-edge: #e690c2;
+  --cream: #fff4e3;
+  --gold: #f2c879;
+  --curtain: #6e2a5e;
+  --curtain-deep: #4d1c44;
+  --glow: #ffd9ee;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: radial-gradient(circle at 50% 18%, #f866ac 0%, var(--pink-bg) 55%, #d63687 100%);
+  color: var(--plum);
+  min-height: 100vh;
+}
+
+.stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px 40px;
+  gap: 18px;
+}
+
+/* ---------- Booth ---------- */
+.booth {
+  width: min(540px, 100%);
+  background: linear-gradient(180deg, var(--booth), #f2a9d1);
+  border: 4px solid var(--booth-edge);
+  border-radius: 34px 34px 22px 22px;
+  box-shadow:
+    0 30px 60px rgba(122, 27, 78, 0.4),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+}
+
+/* ---------- Marquee ---------- */
+.marquee {
+  position: relative;
+  margin: 18px 18px 0;
+  background: var(--cream);
+  border: 3px solid var(--gold);
+  border-radius: 26px 26px 14px 14px;
+  text-align: center;
+  padding: 26px 12px 16px;
+}
+
+.marquee-heart {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  background: var(--cream);
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  line-height: 38px;
+  color: var(--pink-bg);
+  font-size: 20px;
+}
+
+.marquee h1 {
+  font-family: 'Chicle', cursive;
+  font-size: clamp(2.6rem, 9vw, 3.6rem);
+  letter-spacing: 0.02em;
+  color: var(--pink-deep);
+  text-shadow: 0 2px 0 rgba(242, 200, 121, 0.6);
+  transform: perspective(300px) rotateX(6deg);
+}
+
+.marquee-script {
+  font-family: 'Yellowtail', cursive;
+  font-size: 1.7rem;
+  color: var(--pink-bg);
+  margin-top: -8px;
+}
+
+.spark {
+  position: absolute;
+  color: var(--gold);
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+.s1 { top: 14px; left: 22px; font-size: 18px; }
+.s2 { top: 40px; right: 30px; font-size: 14px; animation-delay: 0.8s; }
+.s3 { bottom: 14px; left: 44px; font-size: 12px; animation-delay: 1.4s; }
+.s4 { bottom: 22px; right: 52px; font-size: 16px; animation-delay: 0.4s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* ---------- Window ---------- */
+.window {
+  position: relative;
+  margin: 16px 18px;
+  min-height: 420px;
+  border: 4px solid var(--gold);
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 30%, #8f3a78 0%, var(--curtain) 55%, var(--curtain-deep) 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 22px;
+}
+
+.curtain {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 0 26px,
+    rgba(0, 0, 0, 0.12) 26px 52px
+  );
+  pointer-events: none;
+}
+
+.neon {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  font-family: 'Yellowtail', cursive;
+  font-size: 1.35rem;
+  color: var(--glow);
+  text-shadow:
+    0 0 6px #ff8ac2,
+    0 0 18px #ff5daa,
+    0 0 32px #ff2f92;
+  animation: neonFlicker 4s ease-in-out infinite;
+}
+
+@keyframes neonFlicker {
+  0%, 100% { opacity: 1; }
+  47% { opacity: 1; }
+  49% { opacity: 0.55; }
+  51% { opacity: 1; }
+  78% { opacity: 0.85; }
+}
+
+/* ---------- Crystal ball ---------- */
+.ball-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ball {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #ffd9ee 32%, #ffb1d9 65%, #f68cc4 100%);
+  box-shadow:
+    0 0 40px rgba(255, 178, 219, 0.75),
+    0 0 90px rgba(255, 120, 190, 0.45),
+    inset 0 -14px 30px rgba(214, 54, 135, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  animation: hover 4s ease-in-out infinite;
+}
+
+.is-reading .ball {
+  animation: pulse 1.1s ease-in-out infinite;
+}
+
+.ball-text {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--pink-deep);
+}
+
+.ball-base {
+  width: 130px;
+  height: 34px;
+  margin-top: -8px;
+  background: linear-gradient(180deg, var(--gold), #cf9a4a);
+  border-radius: 8px 8px 16px 16px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 40px rgba(255, 178, 219, 0.75), 0 0 90px rgba(255, 120, 190, 0.45);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 70px rgba(255, 200, 230, 0.95), 0 0 140px rgba(255, 120, 190, 0.7);
+  }
+}
+
+/* ---------- Fortune reveal ---------- */
+.fortune {
+  position: relative;
+  z-index: 1;
+  background: var(--cream);
+  border: 3px solid var(--gold);
+  border-radius: 18px;
+  padding: 24px 22px;
+  text-align: center;
+  max-width: 420px;
+  animation: cardIn 0.6s cubic-bezier(0.22, 1.2, 0.36, 1);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes cardIn {
+  from { transform: translateY(40px) scale(0.92); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.fortune-eyebrow {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--pink-bg);
+}
+
+.fortune-name {
+  font-family: 'Chicle', cursive;
+  font-size: clamp(1.9rem, 6.4vw, 2.5rem);
+  line-height: 1.05;
+  margin: 6px 0 14px;
+}
+
+.fortune-reading {
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.fortune-detail {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+
+.fortune-detail strong {
+  color: var(--pink-deep);
+}
+
+.fortune-affirmation {
+  font-family: 'Yellowtail', cursive;
+  font-size: 1.45rem;
+  color: var(--pink-deep);
+  margin-top: 12px;
+}
+
+.error-note {
+  position: relative;
+  z-index: 1;
+  margin-top: 18px;
+  background: var(--cream);
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- Panel ---------- */
+.panel {
+  padding: 6px 18px 22px;
+  display: flex;
+  justify-content: center;
+}
+
+.tap-in {
+  font-family: 'Quicksand', sans-serif;
+  background: #2b1226;
+  color: var(--glow);
+  border: 3px solid var(--gold);
+  border-radius: 18px;
+  padding: 14px 42px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 6px 0 #8a5a20;
+}
+
+.tap-in:hover { transform: translateY(-2px); }
+.tap-in:active { transform: translateY(2px); box-shadow: 0 2px 0 #8a5a20; }
+
+.tap-in-label {
+  font-family: 'Chicle', cursive;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+}
+
+.tap-in-sub {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.panel-note {
+  font-weight: 600;
+  color: var(--plum);
+  padding: 12px 0;
+}
+
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border: 3px solid var(--pink-deep);
+  background: var(--cream);
+  color: var(--pink-deep);
+  border-radius: 999px;
+  padding: 11px 20px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn.primary {
+  background: var(--pink-deep);
+  color: var(--cream);
+}
+
+.btn.ghost {
+  background: transparent;
+  border-color: var(--plum);
+  color: var(--plum);
+}
+
+.fineprint {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 244, 227, 0.85);
+  text-align: center;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ball, .is-reading .ball, .spark, .neon, .fortune {
+    animation: none;
+  }
+}
